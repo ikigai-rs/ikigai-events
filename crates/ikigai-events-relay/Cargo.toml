@@ -23,7 +23,8 @@ ikigai-events-cloudevents = { path = "../ikigai-events-cloudevents" }
 # The kernel's types: `Kernel`, `Request`, `Capability` (the narrowed grant), `Error` and its
 # `FailureClass`, which decides retry or dead letter. Every delivery is a request through the
 # kernel: the relay links no HTTP client and no broker client.
-ikigai-core = "0.4.2"
+# Core 0.5 cascade: 0.5.7 enables clean reuse by default.
+ikigai-core = "0.5.7"
 async-trait = "0.1"
 # Standard Webhooks signatures from the specification's own reference implementation
 # (github.com/standard-webhooks/standard-webhooks), never a private HMAC. It links `http` for

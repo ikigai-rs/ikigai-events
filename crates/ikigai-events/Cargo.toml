@@ -16,8 +16,9 @@ publish = false
 [dependencies]
 # For core's types, not its kernel: `IdempotencyKey` (the token a keyed Sink takes, with its
 # one alphabet check) and `ContentHasher`/`ContentId` (core's digest and its `b3:` text form),
-# so neither is restated here. 0.4.2 is the floor: the idempotency toolkit arrived there.
-ikigai-core = "0.4.2"
+# so neither is restated here.
+# Core 0.5 cascade: 0.5.7 enables clean reuse by default.
+ikigai-core = "0.5.7"
 
 [dev-dependencies]
 # Reads the vector cases and writes the vectors (tests/vectors.rs).

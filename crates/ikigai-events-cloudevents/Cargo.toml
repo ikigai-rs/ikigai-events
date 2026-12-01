@@ -17,12 +17,12 @@ publish = false
 # The shared identifiers: the attribute mapping (`cloudevents::{lift, lower, Attributes}`), the
 # event key and the one refusal type. Same workspace, so a path (not an override).
 ikigai-events = { path = "../ikigai-events" }
-# The kernel's types: `Endpoint`, `Description`, `Request`, `IdempotencyKey`. 0.4.2 is the
-# identifiers crate's floor (the idempotency toolkit).
-ikigai-core = "0.4.2"
+# The kernel's types: `Endpoint`, `Description`, `Request`, `IdempotencyKey`.
+# Core 0.5 cascade: 0.5.7 enables clean reuse by default.
+ikigai-core = "0.5.7"
 # The ecosystem's one JSON nesting scan (`check_json_nesting`) and Turtle nesting scan
 # (`check_turtle_nesting`), run before any parse; no transreption features needed.
-ikigai-rdf = { version = "0.6.0", default-features = false }
+ikigai-rdf = { version = "0.7.0", default-features = false }
 async-trait = "0.1"
 # The JSON parser and string escaper (already in core's graph).
 serde_json = "1"
@@ -39,5 +39,5 @@ base64 = "0.22"
 
 [dev-dependencies]
 futures = "0.3"
-# The module recipe as one test (tests/conformance.rs). 0.15.0 is conformance on core 0.4.
-ikigai-conformance = "0.15.0"
+# The module recipe as one test (tests/conformance.rs).
+ikigai-conformance = "0.16.0"
