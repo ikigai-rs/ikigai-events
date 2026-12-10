@@ -37,6 +37,10 @@ time = { version = "0.3.36", default-features = false, features = ["parsing"] }
 # RFC 4648 `data_base64`, checked with base64's STANDARD engine (padded, as RFC 4648 section 4).
 base64 = "0.22"
 
+[target.'cfg(target_arch = "wasm32")'.dependencies]
+# oxrdf 0.3.6 → rand 0.10 → getrandom 0.4 needs wasm_js on wasm32-unknown-unknown.
+getrandom04 = { package = "getrandom", version = "0.4", features = ["wasm_js"] }
+
 [dev-dependencies]
 futures = "0.3"
 # The module recipe as one test (tests/conformance.rs).
