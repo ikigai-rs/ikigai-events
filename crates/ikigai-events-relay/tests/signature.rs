@@ -58,3 +58,31 @@ fn a_bad_secret_is_refused_without_quoting_it() {
          key in base64."
     );
 }
+
+/// What a relay's signature does NOT prove (ledger #4922): the Standard Webhooks signature is
+/// an HMAC under a secret the relay and the receiver share, so it says the delivery came from
+/// a holder of that secret, never that the entry is the one its author wrote. Two different
+/// bodies under one `webhook-id` both verify: a receiver that wants the author's entry,
+/// unchanged, needs the author's own signature (`docs/design/verifiable-relayed-entries.md`).
+#[test]
+fn a_relay_signature_verifies_an_altered_entry_as_readily_as_the_original() {
+    const SECRET: &str = "whsec_MfKQ9r8GKYqrTwjUPD8ILPZIo2LaLaSw";
+    let key = event_key("urn:layer:talk", "urn:layer:talk:entry:1").unwrap();
+    let receiver = standardwebhooks::Webhook::new(SECRET).unwrap();
+    for body in [
+        &br#"{"specversion":"1.0","data":"as the author wrote it"}"#[..],
+        &br#"{"specversion":"1.0","data":"as the relay rewrote it"}"#[..],
+    ] {
+        let signed = sign(SECRET, &key, 1_800_000_000, body).unwrap();
+        let mut headers = http::HeaderMap::new();
+        headers.insert("webhook-id", signed.id.parse().unwrap());
+        headers.insert(
+            "webhook-timestamp",
+            signed.timestamp.to_string().parse().unwrap(),
+        );
+        headers.insert("webhook-signature", signed.signature.parse().unwrap());
+        receiver
+            .verify_with_timestamp(body, &headers, 1_800_000_000)
+            .expect("the relay's signature verifies whatever body the relay signed");
+    }
+}
