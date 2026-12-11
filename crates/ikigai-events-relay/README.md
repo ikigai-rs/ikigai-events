@@ -54,6 +54,11 @@ A signature says the delivery came from this relay; it carries no authority, and
 receiving door decides what it may do. Signatures come from `standardwebhooks`, the
 specification's reference implementation, never a private HMAC; `tests/signature.rs` pins it
 against the specification's published example and against an HMAC computed outside Rust.
+It does not show that an entry is the one its author's log holds: the secret is shared, so
+the relay can sign any body (`tests/signature.rs` shows two bodies under one `webhook-id`
+both verify). How a receiver can verify an entry without trusting the relay is a design
+note, [`docs/design/verifiable-relayed-entries.md`](../../docs/design/verifiable-relayed-entries.md),
+not built yet.
 
 ## Not built yet
 
